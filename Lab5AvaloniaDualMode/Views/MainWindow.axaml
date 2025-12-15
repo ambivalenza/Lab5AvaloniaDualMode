@@ -1,0 +1,73 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Lab5AvaloniaDualMode.Views.MainWindow"
+        Width="1000" Height="650"
+        Title="ЛР5 — Десктоп + БД/Локально (Avalonia)">
+  
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Padding="12" BorderBrush="#33000000" BorderThickness="0,0,0,1">
+      <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+        <TextBlock Text="Режим:" VerticalAlignment="Center"/>
+        <TextBlock x:Name="ModeText" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        <Button x:Name="RefreshBtn" Content="Обновить"/>
+        <Button x:Name="ImportBtn" Content="Импорт из JSON"/>
+        <Button x:Name="ExportBtn" Content="Экспорт в JSON"/>
+        <TextBlock x:Name="StatusText" VerticalAlignment="Center" Margin="12,0,0,0"/>
+      </StackPanel>
+    </Border>
+
+    <TabControl>
+      <TabItem Header="Тарифы">
+        <DockPanel>
+          <Border DockPanel.Dock="Top" Padding="12">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button x:Name="AddTariffBtn" Content="Добавить"/>
+              <Button x:Name="EditTariffBtn" Content="Изменить"/>
+              <Button x:Name="DelTariffBtn" Content="Удалить"/>
+            </StackPanel>
+          </Border>
+
+          <DataGrid x:Name="TariffsGrid"
+                    Margin="12"
+                    AutoGenerateColumns="False"
+                    IsReadOnly="True"
+                    SelectionMode="Single"
+                    CanUserSortColumns="True">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="ID" Binding="{Binding Id}" SortMemberPath="Id" Width="70"/>
+              <DataGridTextColumn Header="Название" Binding="{Binding Name}" SortMemberPath="Name" Width="*"/>
+              <DataGridTextColumn Header="Цена/мес" Binding="{Binding MonthlyPrice}" SortMemberPath="MonthlyPrice" Width="120"/>
+              <DataGridTextColumn Header="Скорость (Mbps)" Binding="{Binding SpeedMbps}" SortMemberPath="SpeedMbps" Width="140"/>
+            </DataGrid.Columns>
+          </DataGrid>
+        </DockPanel>
+      </TabItem>
+
+      <TabItem Header="Клиенты">
+        <DockPanel>
+          <Border DockPanel.Dock="Top" Padding="12">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button x:Name="AddClientBtn" Content="Добавить"/>
+              <Button x:Name="EditClientBtn" Content="Изменить"/>
+              <Button x:Name="DelClientBtn" Content="Удалить"/>
+            </StackPanel>
+          </Border>
+
+          <DataGrid x:Name="ClientsGrid"
+                    Margin="12"
+                    AutoGenerateColumns="False"
+                    IsReadOnly="True"
+                    SelectionMode="Single"
+                    CanUserSortColumns="True">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="ID" Binding="{Binding Id}" SortMemberPath="Id" Width="70"/>
+              <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" SortMemberPath="FullName" Width="*"/>
+              <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" SortMemberPath="Phone" Width="160"/>
+              <DataGridTextColumn Header="Тариф" Binding="{Binding TariffName}" SortMemberPath="TariffName" Width="200"/>
+            </DataGrid.Columns>
+          </DataGrid>
+        </DockPanel>
+      </TabItem>
+    </TabControl>
+  </DockPanel>
+</Window>

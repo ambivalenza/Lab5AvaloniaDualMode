@@ -1,0 +1,32 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Lab5AvaloniaDualMode.Views.EditClientWindow"
+        Width="560" Height="340"
+        CanResize="False"
+        Title="Клиент">
+    <StackPanel Margin="16" Spacing="12">
+        <TextBlock x:Name="HeaderText" FontSize="18" FontWeight="SemiBold"/>
+
+        <StackPanel Spacing="6">
+            <TextBlock Text="ФИО"/>
+            <TextBox x:Name="FullNameBox"/>
+        </StackPanel>
+
+        <StackPanel Spacing="6">
+            <TextBlock Text="Телефон"/>
+            <TextBox x:Name="PhoneBox"/>
+        </StackPanel>
+
+        <StackPanel Spacing="6">
+            <TextBlock Text="Тариф"/>
+            <ComboBox x:Name="TariffCombo" DisplayMemberBinding="{Binding Name}"/>
+        </StackPanel>
+
+        <TextBlock x:Name="ErrorText" TextWrapping="Wrap"/>
+
+        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button x:Name="OkBtn" Width="120"/>
+            <Button x:Name="CancelBtn" Width="120" Content="Отмена"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
